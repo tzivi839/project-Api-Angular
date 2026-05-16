@@ -1,0 +1,11 @@
+# Docker data (SQL Server)
+sqlserver-data/
+
+# .NET temporary files
+bin/
+obj/
+.vs/
+
+# User secrets and env files
+.env
+appsettings.Development.json

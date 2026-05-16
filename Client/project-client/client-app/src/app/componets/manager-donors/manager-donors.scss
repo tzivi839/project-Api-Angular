@@ -1,0 +1,112 @@
+/* שינוי כללי של הפונט והצבעים ברקע */
+.container {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #333;
+}
+
+/* שדרוג הכותרת לזהב יוקרתי */
+h2.text-primary {
+    color: #D4AF37 !important; /* זהב */
+    font-weight: 300 !important;
+    letter-spacing: 1px;
+}
+
+/* הפיכת כפתור ה"הוספה" לזהב מעוגל */
+.btn-success {
+    background-color: #D4AF37 !important;
+    border: none !important;
+    border-radius: 50px !important;
+    padding: 10px 25px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2) !important;
+}
+
+/* שורת החיפוש - פינות מעוגלות */
+.input-group {
+    border-radius: 50px !important;
+    overflow: hidden;
+    border: 1px solid #eee !important;
+}
+
+.input-group-text, .form-control {
+    border: none !important;
+}
+
+/* הטבלה - מראה צף ויוקרתי */
+.card.shadow-sm {
+    border-radius: 20px !important;
+    overflow: hidden;
+    border: none !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05) !important;
+}
+
+.table thead.table-light {
+    background-color: #fafafa !important;
+}
+
+.table th {
+    color: #b0b0b0 !important;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 20px !important;
+}
+
+.table td {
+    padding: 20px !important;
+    border-bottom: 1px solid #f8f8f8 !important;
+}
+
+/* שדרוג הבאדג' (כמות מתנות) לזהב עדין */
+.badge.bg-primary-subtle {
+    background-color: rgba(212, 175, 57, 0.1) !important;
+    color: #D4AF37 !important;
+    border: 1px solid rgba(212, 175, 57, 0.2) !important;
+    font-weight: 600;
+}
+
+/* כפתורי עריכה ומחיקה */
+.btn-outline-warning {
+    color: #D4AF37 !important;
+    border-color: #D4AF37 !important;
+    border-radius: 50px !important;
+}
+
+.btn-outline-warning:hover {
+    background-color: #D4AF37 !important;
+    color: white !important;
+}
+
+.btn-outline-danger {
+    border-radius: 50px !important;
+}
+
+/* עיצוב המודאל (החלון הקופץ) */
+.modal-content {
+    border-radius: 25px !important;
+    border: none !important;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1) !important;
+}
+
+.modal-header.bg-primary {
+    background-color: #1a1a1a !important; /* כותרת שחורה יוקרטית */
+    border-bottom: none !important;
+    padding: 25px !important;
+}
+
+.modal-footer {
+    border-top: none !important;
+    padding: 20px !important;
+}
+
+.modal-footer .btn-primary {
+    background-color: #D4AF37 !important;
+    border: none !important;
+    border-radius: 50px !important;
+    padding: 10px 30px !important;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 3px rgba(212, 175, 57, 0.1) !important;
+    border-color: #D4AF37 !important;
+}

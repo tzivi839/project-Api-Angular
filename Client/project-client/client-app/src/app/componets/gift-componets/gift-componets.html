@@ -1,0 +1,103 @@
+<div class="main-wrapper luxury-light py-5" dir="rtl">
+  <div class="container">
+
+    <div class="hero-section text-center mb-5 p-5 rounded-5">
+      <h1 class="display-4 fw-bold luxury-title mb-3">מכירה סינית</h1>
+      <p class="lead text-muted">אירוע יוקרתי • {{gifts.length}} פריטים נבחרים</p>
+      <div class="divider mx-auto my-4"></div>
+
+      <div class="filter-bar d-flex align-items-center gap-2 px-3 mx-auto mt-4">
+        <i class="bi bi-search text-muted"></i>
+        <input type="text" (input)="searchByName($event)" class="form-control border-0 bg-transparent" placeholder="חיפוש לפי שם מתנה...">
+        <div class="vr mx-2"></div>
+        <button (click)="sortCategory()" class="btn btn-light btn-sm rounded-pill">קטגוריה</button>
+        <button (click)="sortPrice()" class="btn btn-light btn-sm rounded-pill">מחיר</button>
+      </div>
+    </div>
+
+    <div *ngIf="isAdmin" class="text-center mb-5">
+      <button class="btn btn-gold px-5 py-3 rounded-pill fw-bold" (click)="openAddGiftModal()">
+        <i class="bi bi-plus-lg me-2"></i>הוספת מתנה חדשה
+      </button>
+    </div>
+
+    <div class="row g-5">
+      <div class="col-lg-4 col-md-6" *ngFor="let gift of filteredGifts">
+        <div class="card luxury-card h-100 border-0 rounded-5" [ngClass]="{'locked-card': gift.isDrawn}">
+          <div class="card-body p-5 text-center d-flex flex-column">
+
+            <h4 class="fw-bold mb-3 luxury-name">{{ gift.name }}</h4>
+            <span class="luxury-category mb-4">{{ gift.category }}</span>
+            <div class="price-luxury mb-4">₪{{ gift.price }}</div>
+
+            <div *ngIf="gift.isDrawn" class="winner-luxury mb-4">
+              <div class="winner-glow"></div>
+              <div class="winner-content">
+                <i class="bi bi-trophy-fill trophy-icon"></i>
+                <div>
+                  <small class="d-block text-muted">הזוכה המאושר</small>
+                  <div class="winner-name">{{ gift.winnerName || 'מעבד נתונים...' }}</div>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-gold-outline mt-auto rounded-pill py-2 fw-bold" 
+                    [disabled]="gift.isDrawn" 
+                    (click)="addToCart(gift)">
+              {{ gift.isDrawn ? 'ההגרלה הסתיימה' : 'השתתף בהגרלה' }}
+            </button>
+
+            <div *ngIf="isAdmin && !gift.isDrawn" class="admin-actions d-flex justify-content-center gap-2 mt-3 pt-3 border-top">
+              <button class="btn btn-sm btn-outline-secondary rounded-pill px-3" (click)="openEditModal(gift)">
+                <i class="bi bi-pencil-square"></i> עריכה
+              </button>
+              <button class="btn btn-sm btn-outline-danger rounded-pill px-3" (click)="deleteGift(gift.id)">
+                <i class="bi bi-trash"></i> מחיקה
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal fade" id="giftModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-5">
+      <div class="modal-header border-0 bg-light p-4">
+        <h5 class="fw-bold">{{ isEditMode ? 'עריכת מתנה' : 'הוספת מתנה' }}</h5>
+        <button type="button" class="btn-close" (click)="closeModal()"></button>
+      </div>
+      <div class="modal-body p-4">
+        <form #giftForm="ngForm">
+          <div class="mb-3">
+            <label class="fw-bold">שם המתנה</label>
+            <input type="text" [(ngModel)]="newGift.name" name="name" class="form-control rounded-4 shadow-sm" required>
+          </div>
+          <div class="mb-3">
+            <label class="fw-bold">מחיר כרטיס (₪)</label>
+            <input type="number" [(ngModel)]="newGift.price" name="price" class="form-control rounded-4 shadow-sm" required>
+          </div>
+          <div class="mb-3">
+            <label class="fw-bold">קטגוריה</label>
+            <input type="text" [(ngModel)]="newGift.category" name="category" class="form-control rounded-4 shadow-sm" required>
+          </div>
+          <div class="mb-3">
+            <label class="fw-bold">בחירת תורם</label>
+            <select [(ngModel)]="newGift.donorId" name="donor" class="form-select rounded-4 shadow-sm" required>
+              <option *ngFor="let donor of donors" [value]="donor.id">{{ donor.name }}</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer border-0 p-4 pt-0">
+        <button type="button" (click)="saveGift()" class="btn btn-primary w-100 rounded-pill py-2 fw-bold">
+          {{ isEditMode ? 'עדכן שינויים' : 'שמור ופרסם' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

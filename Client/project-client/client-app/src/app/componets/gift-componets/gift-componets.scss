@@ -1,0 +1,150 @@
+/* ============================= */
+/* רקע יוקרתי בהיר */
+/* ============================= */
+
+.luxury-light {
+  background: linear-gradient(180deg, #f8f9fc, #eef1f6);
+  min-height: 100vh;
+}
+
+/* HERO */
+
+.luxury-title {
+  letter-spacing: 2px;
+  color: #1c1c1c;
+}
+
+.divider {
+  width: 120px;
+  height: 3px;
+  background: linear-gradient(to right, transparent, #d4af37, transparent);
+}
+
+/* FILTER */
+
+.filter-bar {
+  max-width: 600px;
+  background: white;
+  border-radius: 50px;
+  padding: 10px 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.07);
+}
+
+/* ============================= */
+/* כרטיסים */
+/* ============================= */
+
+.luxury-card {
+  background: white;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+  transition: all 0.35s ease;
+}
+
+.luxury-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.12);
+}
+
+.locked-card {
+  opacity: 0.75;
+}
+
+.luxury-name {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.luxury-category {
+  font-size: 0.85rem;
+  color: #777;
+  letter-spacing: 1px;
+}
+
+.price-luxury {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #c6a94a;
+}
+
+/* ============================= */
+/* 🔥 אזור זוכה חגיגי */
+/* ============================= */
+
+.winner-luxury {
+  position: relative;
+  border-radius: 20px;
+  padding: 20px;
+  background: linear-gradient(135deg, #fff9e6, #fff3cc);
+  border: 1px solid #f0d98a;
+  overflow: hidden;
+  animation: winnerPop 0.6s ease;
+}
+
+@keyframes winnerPop {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* הילה מסתובבת */
+
+.winner-glow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,215,0,0.25) 0%, transparent 60%);
+  animation: glowRotate 6s linear infinite;
+}
+
+@keyframes glowRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.winner-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.trophy-icon {
+  font-size: 2rem;
+  color: #d4af37;
+}
+
+.winner-name {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #a8862f;
+}
+
+/* ============================= */
+/* כפתורים */
+/* ============================= */
+
+.btn-gold {
+  background: #d4af37;
+  border: none;
+  color: white;
+  transition: 0.3s;
+}
+
+.btn-gold:hover {
+  background: #c19b2e;
+  transform: translateY(-2px);
+}
+
+.btn-gold-outline {
+  border: 1px solid #c6a94a;
+  color: #c6a94a;
+  background: white;
+  transition: 0.3s;
+}
+
+.btn-gold-outline:hover {
+  background: #c6a94a;
+  color: white;
+}

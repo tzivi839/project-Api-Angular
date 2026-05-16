@@ -1,0 +1,59 @@
+<div class="main-screen">
+  <div class="blob"></div>
+  <div class="blob second"></div>
+
+  <div class="login-card">
+    <div class="form-content">
+<header>
+  <div class="logo-icon">
+     <i class="bi bi-trophy-fill"></i> </div>
+  <h2>הצטרפות למכירה</h2>
+  <p>כמה רגעים... והדרך לפרסים הגדולים פתוחה בפניכם</p>
+</header>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+        
+        <div class="input-group-modern">
+          <input type="text" formControlName="name" required placeholder=" ">
+          <label>Full Name</label>
+          <span class="focus-border"></span>
+        </div>
+
+        <div class="input-group-modern">
+          <input type="email" formControlName="email" required placeholder=" ">
+          <label>Email Address</label>
+          <span class="focus-border"></span>
+        </div>
+
+        <div class="input-group-modern">
+          <input type="tel" formControlName="phone" required placeholder=" ">
+          <label>Phone Number</label>
+          <span class="focus-border"></span>
+        </div>
+
+        <div class="input-group-modern">
+          <input type="password" formControlName="password" required placeholder=" ">
+          <label>Password</label>
+          <span class="focus-border"></span>
+        </div>
+
+        @if (errorMessage) {
+          <div class="error-toast">
+            <i class="bi bi-lightning-charge"></i>
+            {{ errorMessage }}
+          </div>
+        }
+
+        <div class="button-group">
+          <button type="submit" class="cyber-button" [disabled]="registerForm.invalid">
+            <span>Register Now</span>
+          </button>
+          
+          <button type="button" class="back-link" routerLink="/login">
+            <a (click)="goToLogin()">החזור לכניסה</a> 
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

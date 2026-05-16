@@ -1,0 +1,152 @@
+// פלטת צבעים יוקרתית
+$gold-primary: #d4af37;
+$gold-light: #f9f1d0;
+$dark-blue: #0a192f;
+$soft-bg: #f8f9fa;
+
+.container {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: $soft-bg;
+  min-height: 100vh;
+}
+
+h2.text-primary {
+  color: $dark-blue !important;
+  border-bottom: 3px solid $gold-primary;
+  display: inline-block;
+  padding-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+// כרטיס מוצר בסל
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba($gold-primary, 0.2) !important;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+  }
+
+  .bi-gift {
+    color: $gold-primary !important;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+  }
+}
+
+// סיכום הזמנה - צד שמאל
+.sticky-top {
+  background: linear-gradient(145deg, #ffffff, #f0f0f0);
+  border: 1.5px solid $gold-primary !important;
+  border-radius: 20px;
+  
+  h4 {
+    color: $dark-blue;
+    position: relative;
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      right: 0;
+      width: 50px;
+      height: 2px;
+      background: $gold-primary;
+    }
+  }
+}
+
+// כפתורים
+.btn-primary {
+  background: linear-gradient(45deg, $dark-blue, #1a3a6d) !important;
+  border: none !important;
+  box-shadow: 0 4px 15px rgba(26, 58, 109, 0.3);
+  font-weight: 600;
+  
+  &:hover {
+    background: linear-gradient(45deg, #1a3a6d, $dark-blue) !important;
+    transform: scale(1.02);
+  }
+  
+  &:disabled {
+    background: #ccc !important;
+  }
+}
+
+.btn-outline-danger {
+  border-color: #ff4d4d;
+  color: #ff4d4d;
+  &:hover {
+    background-color: #ff4d4d;
+    color: white;
+  }
+}
+
+// עיצוב מחיר
+.text-primary {
+  color: $gold-primary !important;
+}
+
+.fs-4.fw-bold {
+  text-shadow: 1px 1px 1px rgba(0,0,0,0.05);
+}
+/* אנימציית נצנוץ יוקרתית */
+@keyframes sparkle-sweep {
+  0% { left: -110%; }
+  100% { left: 120%; }
+}
+
+.btn-primary {
+  position: relative;
+  overflow: hidden; /* חשוב כדי שהנצנוץ לא יצא מגבולות הכפתור */
+  transition: all 0.4s ease;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -110%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.4), /* הברק הלבן */
+      transparent
+    );
+    transition: none;
+  }
+
+  &:hover::before {
+    animation: sparkle-sweep 0.8s fowards;
+  }
+
+  /* כפתור פעיל (לא מושבת) מנצנץ קצת גם בלי הובר */
+  &:not(:disabled) {
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  }
+}
+
+/* אפקט נצנוץ עדין על סימן השקל */
+.text-primary {
+  position: relative;
+  &::after {
+    content: '✦';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    font-size: 12px;
+    color: #d4af37;
+    opacity: 0;
+    animation: blink 2s infinite;
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+.sticky-top {
+  top: 120px !important; /* מגדיר כמה מרחק יהיה מהחלק העליון בזמן גלילה */
+  margin-top: 2rem;      /* מגדיר את המרחק ההתחלתי לפני שמתחילים לגלול */
+}

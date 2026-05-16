@@ -1,0 +1,46 @@
+<div class="main-screen">
+  <div class="blob"></div>
+  <div class="blob second"></div>
+
+  <div class="login-card">
+    <div class="form-content">
+<header>
+  <div class="logo-icon">
+     <i class="bi bi-gift-fill"></i> </div>
+  <h2>ברוכים הבאים</h2>
+  <p>שמחים שאתם חלק מהמכירה הסינית שלנו</p>
+</header>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="input-group-modern">
+          <input type="email" formControlName="email" required>
+          <label>Email</label>
+          <span class="focus-border"></span>
+        </div>
+
+        <div class="input-group-modern">
+          <input type="password" formControlName="password" required>
+          <label>Password</label>
+          <span class="focus-border"></span>
+        </div>
+
+        @if (errorMessage) {
+          <div class="error-toast">
+            <i class="bi bi-lightning-charge"></i>
+            {{ errorMessage }}
+          </div>
+        }
+
+        <button type="submit" class="cyber-button" [disabled]="loginForm.invalid">
+          <span>Let's Go</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </form>
+
+      <div class="register-footer">
+        <span>עדיין לא חלק מהקהילה?</span>
+        <a (click)="goToRegister()">הצטרפי עכשיו</a>
+      </div>
+    </div>
+  </div>
+</div>

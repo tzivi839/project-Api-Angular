@@ -1,0 +1,76 @@
+// הגדרות עיצוב יוקרתי
+.modern-nav {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+
+  .brand-container {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    .brand-main { font-weight: 900; font-size: 1.4rem; color: #1a1a1a; letter-spacing: -1px; }
+    .brand-sub { font-weight: 300; font-size: 0.9rem; color: #888; text-transform: uppercase; letter-spacing: 2px; }
+  }
+
+  .nav-links-gap {
+    gap: 15px;
+  }
+
+  .custom-link {
+    color: #444 !important;
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 8px 16px !important;
+    transition: all 0.3s ease;
+    
+    &:hover, &.active {
+      color: #000 !important;
+      background: #f5f5f5;
+      border-radius: 8px;
+    }
+  }
+
+  .admin-link {
+    color: #b8860b !important; // זהב עמוק
+    font-weight: 600;
+    font-size: 0.95rem;
+    &:hover { color: #8b6508 !important; }
+  }
+}
+
+.auth-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  .login-text {
+    color: #666;
+    text-decoration: none;
+    font-size: 0.95rem;
+    &:hover { color: #000; }
+  }
+
+  .btn-primary-modern {
+    background: #1a1a1a;
+    color: white;
+    padding: 10px 24px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: transform 0.2s;
+    &:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+  }
+
+  .btn-logout-minimal {
+    background: none;
+    border: 1px solid #ddd;
+    padding: 6px 15px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: #ff4d4d;
+    cursor: pointer;
+    &:hover { background: #fff5f5; border-color: #ff4d4d; }
+  }
+}

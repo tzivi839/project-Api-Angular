@@ -1,0 +1,109 @@
+<div class="container mt-5 text-end" dir="rtl">
+  <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+    <div>
+      <h2 class="text-primary fw-bold mb-0">ניהול תורמים 👤</h2>
+      <small class="text-muted">נמצאו {{ filteredDonors.length }} תורמים במערכת</small>
+    </div>
+    <button class="btn btn-success d-flex align-items-center gap-2" (click)="openDonorForm()">
+      <span>➕</span> הוספת תורם חדש
+    </button>
+  </div>
+
+
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <div class="input-group shadow-sm">
+        <span class="input-group-text bg-white border-end-0">🔍</span>
+        <input 
+          type="text" 
+          class="form-control border-start-0" 
+          [(ngModel)]="searchTerm" 
+          (input)="filter()" 
+          placeholder="חפש לפי שם, אימייל או שם המתנה..."
+        >
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm border-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th class="py-3">שם מלא</th>
+            <th class="py-3">אימייל</th>
+            <th class="py-3 text-center">כמות מתנות</th>
+            <th class="py-3 text-center">פעולות</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (donor of filteredDonors; track donor.id) {
+            <tr>
+              <td>
+                <div class="fw-bold">{{ donor.name }}</div>
+                <small class="text-muted">מזהה: {{ donor.id }}</small>
+              </td>
+              <td>{{ donor.email }}</td>
+              <td class="text-center">
+                @if (donor.giftNames && donor.giftNames.length > 0) {
+                  <span class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle px-3">
+                    {{ donor.giftNames?.length }} מתנות
+                  </span>
+                } @else {
+                  <span class="badge rounded-pill bg-light text-muted border px-3">0</span>
+                }
+              </td>
+              <td class="text-center">
+                <button class="btn btn-outline-warning btn-sm me-2" (click)="openEditModal(donor)">עריכה</button>
+                <button class="btn btn-outline-danger btn-sm" (click)="onDelete(donor.id)" title="מחיקה">🗑️</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="text-center py-5 text-muted">
+                לא נמצאו תורמים העונים לחיפוש שלך 🔍
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="donorModal" tabindex="-1" aria-labelledby="donorModalLabel" aria-hidden="true" dir="rtl">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="donorModalLabel">
+          {{ newDonor.id === 0 ? 'פרטי תורם חדש' : 'עריכת פרטי תורם' }}
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      
+      <div class="modal-body">
+        <form #donorForm="ngForm">
+          <div class="mb-3">
+            <label class="form-label">שם פרטי</label>
+            <input type="text" class="form-control" name="firstName" [(ngModel)]="newDonor.firstName" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">שם משפחה</label>
+            <input type="text" class="form-control" name="lastName" [(ngModel)]="newDonor.lastName" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">אימייל</label>
+            <input type="email" class="form-control" name="email" [(ngModel)]="newDonor.email" required email>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ביטול</button>
+        <button type="button" class="btn btn-primary" (click)="saveDonor()" [disabled]="!donorForm.valid">
+          {{ newDonor.id === 0 ? 'שמור תורם חדש' : 'עדכן שינויים' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

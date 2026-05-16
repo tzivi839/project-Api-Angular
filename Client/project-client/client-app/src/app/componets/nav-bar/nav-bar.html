@@ -1,0 +1,51 @@
+<nav class="navbar navbar-expand-lg modern-nav sticky-top">
+  <div class="container">
+    
+    <div class="brand-container">
+      <span class="brand-main">המכירה</span>
+      <span class="brand-sub">הסינית</span>
+    </div>
+
+    <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav mx-auto nav-links-gap">
+        <li class="nav-item">
+          <a class="nav-link custom-link" routerLink="/gifts" routerLinkActive="active">מתנות</a>
+        </li>
+
+        @if (isLoggedIn()) {
+          <li class="nav-item">
+            <a class="nav-link custom-link" routerLink="/cart" routerLinkActive="active">הסל שלי</a>
+          </li>
+        }
+
+        @if (isAdmin()) {
+          <li class="nav-item admin-section">
+            <a class="nav-link admin-link" routerLink="/donors">תורמים</a>
+          </li>
+          <li class="nav-item admin-section">
+            <a class="nav-link admin-link" routerLink="/lottery">הגרלה</a>
+          </li>
+          <li class="nav-item admin-section">
+            <a class="nav-link admin-link" routerLink="/reports">דוחות</a>
+          </li>
+        }
+      </ul>
+
+      <div class="auth-section">
+        @if (!isLoggedIn()) {
+          <a class="login-text" routerLink="/login">כניסה</a>
+          <a class="btn-primary-modern" routerLink="/register">הרשמה</a>
+        } @else {
+          <div class="user-info">
+          <span class="welcome-msg">שלום, <strong>{{ getUserName() }}</strong></span>        
+          <button class="btn-logout-minimal" (click)="logout()">יציאה</button>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</nav>

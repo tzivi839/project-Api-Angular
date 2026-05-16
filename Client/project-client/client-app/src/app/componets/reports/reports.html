@@ -1,0 +1,44 @@
+<div class="luxury-report-container" dir="rtl">
+  <div class="report-header">
+     <h2>דו"ח רכישות כרטיסים</h2>
+    <p class="subtitle">ניהול ובקרה • אירוע יוקרתי</p>
+  </div>
+
+  <div class="row mb-5">
+    <div class="col-md-6">
+      <div class="luxury-card gold-border">
+        <span class="card-label">סה"כ הכנסות</span>
+        <h3 class="card-value">₪{{ totalRevenue }}</h3>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="luxury-card blue-border">
+        <span class="card-label">סה"כ כרטיסים שנמכרו</span>
+        <h3 class="card-value">{{ totalTickets }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <table class="luxury-table">
+      <thead>
+        <tr>
+          <th>שם לקוח</th>
+          <th>מתנה</th>
+          <th>כמות</th>
+          <th>מחיר יחידה</th>
+          <th>סה"כ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let o of orders">
+          <td class="user-name">{{ o.userName }}</td>
+          <td>{{ o.giftName }}</td>
+          <td><span class="quantity-badge">{{ o.quantity }}</span></td>
+          <td>₪{{ o.giftPrice }}</td>
+          <td class="total-price">₪{{ o.quantity * o.giftPrice }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

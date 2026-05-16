@@ -1,0 +1,40 @@
+<div class="container mt-5" dir="rtl text-right">
+  <div class="card shadow p-4 mx-auto" style="max-width: 450px;">
+    <h2 class="text-center mb-4 gold-text">ביצוע תשלום</h2>
+    
+    <form [formGroup]="paymentForm" (ngSubmit)="submitPayment()">
+      
+      <div class="mb-3">
+        <label class="form-label">שם בעל הכרטיס</label>
+        <input type="text" class="form-control" formControlName="cardHolder" 
+               [ngClass]="{'is-invalid': paymentForm.get('cardHolder')?.invalid && paymentForm.get('cardHolder')?.touched}">
+        <div class="invalid-feedback">נא להזין שם תקין</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">מספר כרטיס (16 ספרות)</label>
+        <input type="text" class="form-control" formControlName="cardNumber" maxlength="16"
+               [ngClass]="{'is-invalid': paymentForm.get('cardNumber')?.invalid && paymentForm.get('cardNumber')?.touched}">
+        <div class="invalid-feedback">מספר כרטיס חייב להכיל 16 ספרות</div>
+      </div>
+
+      <div class="row">
+        <div class="col-6 mb-3">
+          <label class="form-label">תוקף (MM/YY)</label>
+          <input type="text" class="form-control" formControlName="expiry" placeholder="05/26"
+                 [ngClass]="{'is-invalid': paymentForm.get('expiry')?.invalid && paymentForm.get('expiry')?.touched}">
+        </div>
+        <div class="col-6 mb-3">
+          <label class="form-label">CVV</label>
+          <input type="text" class="form-control" formControlName="cvv" maxlength="3"
+                 [ngClass]="{'is-invalid': paymentForm.get('cvv')?.invalid && paymentForm.get('cvv')?.touched}">
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-gold w-100 mt-3 py-2 fw-bold">
+        אשר תשלום וסיים רכישה
+      </button>
+
+    </form>
+  </div>
+</div>

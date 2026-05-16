@@ -1,0 +1,91 @@
+/* רקע וקונטיינר כללי */
+.container {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    padding-top: 30px;
+}
+
+/* כותרות הצדדים - מראה נקי עם זהב */
+h4.text-primary, h4.text-success {
+    color: #1a1a1a !important; /* צבע כותרת כהה וחד */
+    font-weight: 300 !important;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #f0f0f0 !important;
+    padding-bottom: 15px !important;
+    text-align: center;
+}
+
+/* שדרוג הכרטיסים (Cards) לפינות מעוגלות מאוד */
+.card {
+    border-radius: 25px !important;
+    border: none !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03) !important;
+    background-color: #ffffff;
+    transition: transform 0.3s ease;
+}
+
+/* רשימת ההגרלות (צד ימין) */
+.list-group-item {
+    border: none !important;
+    border-bottom: 1px solid #f9f9f9 !important;
+    padding: 15px 10px !important;
+}
+
+.list-group-item h6 {
+    color: #333;
+    font-size: 1rem;
+}
+
+/* כפתור "הגרל כעת" - זהב יוקרתי */
+.btn-primary {
+    background-color: #D4AF37 !important; /* זהב */
+    border: none !important;
+    border-radius: 50px !important;
+    padding: 8px 20px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2) !important;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #c29d2f !important;
+    transform: translateY(-2px);
+}
+
+/* כפתור הגרלה שהסתיימה */
+.btn-secondary {
+    background-color: #f0f0f0 !important;
+    color: #bbb !important;
+    border: none !important;
+    border-radius: 50px !important;
+    font-size: 0.8rem !important;
+}
+
+/* טבלת זוכים (צד שמאל) */
+.table thead th {
+    background-color: transparent !important;
+    color: #b0b0b0 !important;
+    font-weight: 500;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    border-bottom: 2px solid #f8f8f8 !important;
+}
+
+.table td {
+    padding: 15px !important;
+}
+
+/* באדג' הזוכה - ירוק עדין יוקרתי (או זהב אם תרצי) */
+.badge.bg-success-subtle {
+    background-color: rgba(212, 175, 57, 0.1) !important; /* נגיעת זהב */
+    color: #D4AF37 !important;
+    border: 1px solid rgba(212, 175, 57, 0.2) !important;
+    padding: 8px 15px !important;
+    border-radius: 50px !important;
+    font-weight: 600;
+}
+
+/* שם המתנה בטבלה */
+.text-secondary {
+    color: #444 !important;
+    font-weight: 600 !important;
+}

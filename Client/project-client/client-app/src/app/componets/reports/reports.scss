@@ -1,0 +1,98 @@
+/* רקע הדף */
+.luxury-report-container {
+    background-color: #f9fbfd;
+    padding: 50px 20px;
+    min-height: 100vh;
+}
+
+/* כותרת */
+.report-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.report-header h2 {
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: #1a1a1a;
+    margin: 10px 0;
+}
+
+.subtitle {
+    color: #b0b0b0;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+/* כרטיסי סיכום מעוגלים (סטייל דף הבית שלך) */
+.luxury-card {
+    background: white;
+    border-radius: 20px; /* פינות מעוגלות מאוד */
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+    border: none;
+    transition: transform 0.3s ease;
+}
+
+.luxury-card:hover { transform: translateY(-5px); }
+
+.gold-border { border-bottom: 4px solid #D4AF37; } /* הזהב מהלוגו שלך */
+.blue-border { border-bottom: 4px solid #2d66f7; }
+
+.card-label {
+    display: block;
+    color: #888;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+}
+
+.card-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #333;
+}
+
+/* טבלה יוקרתית */
+.table-card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.02);
+}
+
+.luxury-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.luxury-table th {
+    padding: 20px;
+    color: #b0b0b0;
+    font-weight: 500;
+    font-size: 0.85rem;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.luxury-table td {
+    padding: 20px;
+    text-align: center;
+    color: #444;
+    border-bottom: 1px solid #f8f8f8;
+}
+
+.user-name { font-weight: 600; color: #1a1a1a; }
+
+.quantity-badge {
+    background: #f0f4f8;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-weight: bold;
+    color: #555;
+}
+
+.total-price {
+    color: #D4AF37; /* מחיר סופי בזהב */
+    font-weight: bold;
+}
